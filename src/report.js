@@ -1,29 +1,13 @@
 import { formatAge, hoursSince } from "./format.js";
 import { isOverdueFor } from "./week.js";
-
-const statusRank = {
-  open: 1,
-  "in-progress": 2,
-  blocked: 3,
-  review: 4,
-  done: 5,
-};
-
-function statusLabel(st) {
-  if (st === "in-progress") {
-    return "In progress";
-  }
-  if (st === "blocked") {
-    return "Blocked";
-  }
-  if (st === "review") {
-    return "Review";
-  }
-  if (st === "done") {
-    return "Done";
-  }
-  return "Open";
-}
+import {
+  HIGH_PRIORITY_AGE_HOURS,
+  MEDIUM_PRIORITY_AGE_HOURS,
+  PRIORITY_LABEL,
+  PRIORITY_RANK,
+  STATUS_LABEL,
+  STATUS_RANK,
+} from "./policy.js";
 
 function countRequests(requests, nowText) {
   let n = 0;
@@ -66,19 +50,22 @@ function buildReportRows(requests, nowText) {
 
     let x;
     if (item.impact === "high") {
-      x = "HIGH";
-    } else if (age >= 72) {
-      x = "HIGH";
-    } else if (item.impact === "medium" || age >= 24) {
-      x = "MEDIUM";
+      x = PRIORITY_LABEL.high;
+    } else if (age >= HIGH_PRIORITY_AGE_HOURS) {
+      x = PRIORITY_LABEL.high;
+    } else if (
+      item.impact === "medium" ||
+      age >= MEDIUM_PRIORITY_AGE_HOURS
+    ) {
+      x = PRIORITY_LABEL.medium;
     } else {
-      x = "LOW";
+      x = PRIORITY_LABEL.low;
     }
 
     d.push({
       id: item.id,
       priority: x,
-      priorityRank: x === "HIGH" ? 3 : x === "MEDIUM" ? 2 : 1,
+      priorityRank: PRIORITY_RANK[x],
       age,
       status: item.status,
       title: item.title,
@@ -96,7 +83,7 @@ function sortReportRows(d) {
     if (left.age !== right.age) {
       return right.age - left.age;
     }
-    return statusRank[left.status] - statusRank[right.status];
+    return STATUS_RANK[left.status] - STATUS_RANK[right.status];
   });
 }
 
@@ -115,7 +102,7 @@ function formatReport({ n, open, inProgress, blocked, review, done, overdue }, d
       [
         item.id,
         item.priority,
-        statusLabel(item.status),
+        STATUS_LABEL[item.status] ?? STATUS_LABEL.open,
         formatAge(item.age),
         item.title,
       ].join(" | "),

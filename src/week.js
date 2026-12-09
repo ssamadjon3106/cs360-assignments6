@@ -1,3 +1,4 @@
+import { HOURS_PER_DAY } from "./policy.js";
 import { hoursSince } from "./format.js";
 
 export function isOverdueFor(createdAt, nowText, status) {
@@ -5,5 +6,5 @@ export function isOverdueFor(createdAt, nowText, status) {
     return false;
   }
 
-  return hoursSince(createdAt, nowText) >= 24;
+  return hoursSince(createdAt, nowText) >= HOURS_PER_DAY;
 }
