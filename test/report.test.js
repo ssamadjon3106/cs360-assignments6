@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import test from "node:test";
 import { buildMaintenanceReport } from "../src/report.js";
+import { isOverdueFor } from "../src/week.js";
 
 const now = "2026-11-24T12:00:00Z";
 const requests = JSON.parse(
@@ -49,4 +50,10 @@ test("an invalid date identifies the request", () => {
       ),
     /Invalid date in request MR-104/,
   );
+});
+
+test("overdue uses the shared floored age and excludes completed requests", () => {
+  assert.equal(isOverdueFor("2026-11-23T12:00:01Z", now, "open"), false);
+  assert.equal(isOverdueFor("2026-11-23T12:00:00Z", now, "open"), true);
+  assert.equal(isOverdueFor("2026-11-20T12:00:00Z", now, "done"), false);
 });
