@@ -25,12 +25,7 @@ function statusLabel(st) {
   return "Open";
 }
 
-export function buildMaintenanceReport(requests, nowText) {
-  if (!Array.isArray(requests)) {
-    throw new TypeError("requests must be an array");
-  }
-
-  const d = [];
+function countRequests(requests, nowText) {
   let n = 0;
   let open = 0;
   let inProgress = 0;
@@ -40,11 +35,6 @@ export function buildMaintenanceReport(requests, nowText) {
   let overdue = 0;
 
   for (const item of requests) {
-    const age = hoursSince(item.createdAt, nowText);
-    if (Number.isNaN(age)) {
-      throw new Error(`Invalid date in request ${item.id}`);
-    }
-
     n += 1;
     if (item.status === "open") {
       open += 1;
@@ -57,9 +47,21 @@ export function buildMaintenanceReport(requests, nowText) {
     } else if (item.status === "done") {
       done += 1;
     }
-
     if (isOverdueFor(item.createdAt, nowText, item.status)) {
       overdue += 1;
+    }
+  }
+
+  return { n, open, inProgress, blocked, review, done, overdue };
+}
+
+function buildReportRows(requests, nowText) {
+  const d = [];
+
+  for (const item of requests) {
+    const age = hoursSince(item.createdAt, nowText);
+    if (Number.isNaN(age)) {
+      throw new Error(`Invalid date in request ${item.id}`);
     }
 
     let x;
@@ -83,7 +85,11 @@ export function buildMaintenanceReport(requests, nowText) {
     });
   }
 
-  d.sort((left, right) => {
+  return d;
+}
+
+function sortReportRows(d) {
+  return d.sort((left, right) => {
     if (left.priorityRank !== right.priorityRank) {
       return right.priorityRank - left.priorityRank;
     }
@@ -92,27 +98,39 @@ export function buildMaintenanceReport(requests, nowText) {
     }
     return statusRank[left.status] - statusRank[right.status];
   });
+}
 
-  let reportText = "MAINTENANCE REPORT\n";
-  reportText += `Total: ${n}\n`;
-  reportText += `Open: ${open}\n`;
-  reportText += `In progress: ${inProgress}\n`;
-  reportText += `Blocked: ${blocked}\n`;
-  reportText += `Review: ${review}\n`;
-  reportText += `Done: ${done}\n`;
-  reportText += `Overdue: ${overdue}\n`;
-  reportText += "--\n";
+function formatReport({ n, open, inProgress, blocked, review, done, overdue }, d) {
+  const reportLines = [
+    "MAINTENANCE REPORT",
+    `Total: ${n}`,
+    `Open: ${open}`,
+    `In progress: ${inProgress}`,
+    `Blocked: ${blocked}`,
+    `Review: ${review}`,
+    `Done: ${done}`,
+    `Overdue: ${overdue}`,
+    "--",
+    ...d.map((item) =>
+      [
+        item.id,
+        item.priority,
+        statusLabel(item.status),
+        formatAge(item.age),
+        item.title,
+      ].join(" | "),
+    ),
+  ];
 
-  for (const item of d) {
-    reportText += [
-      item.id,
-      item.priority,
-      statusLabel(item.status),
-      formatAge(item.age),
-      item.title,
-    ].join(" | ");
-    reportText += "\n";
+  return reportLines.join("\n").trimEnd();
+}
+
+export function buildMaintenanceReport(requests, nowText) {
+  if (!Array.isArray(requests)) {
+    throw new TypeError("requests must be an array");
   }
 
-  return reportText.trimEnd();
+  const counts = countRequests(requests, nowText);
+  const rows = sortReportRows(buildReportRows(requests, nowText));
+  return formatReport(counts, rows);
 }
