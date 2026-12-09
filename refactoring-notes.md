@@ -21,4 +21,4 @@ The starter had no Git repository, so I initialized one, committed the untouched
 
 ## Repository handoff
 
-The local branch contains one baseline commit and one commit for each RF refactor. The provided repository URL is configured as `origin` and was confirmed empty, with `main` as its default branch. Push and pull request creation are pending GitHub authentication: the local `gh` token is invalid. After logging in with `gh auth login -h github.com`, push `refactor/assignment6`, open a PR targeting `main`, and save genuine GitHub screenshots in `evidence/`.
+The local branch contains one baseline commit and one commit for each RF refactor. Both `main` (starter baseline) and `refactor/assignment6` are pushed to `origin`. Pull request [#1](https://github.com/ssamadjon3106/cs360-assignments6/pull/1) is open against `main` and has no merge conflicts. The PR overview and changed-files screenshots were captured in the Codex conversation; they are not stored as image files in this ZIP.
