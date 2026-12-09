@@ -6,10 +6,10 @@ The starter had no Git repository, so I initialized one, committed the untouched
 
 | Requirement | Starter evidence | Refactor | Benefit |
 | --- | --- | --- | --- |
-| RF-01: duplicated date logic | `src/format.js` calculated age while `src/week.js` independently parsed dates and divided by milliseconds per hour. | `isOverdueFor` now uses the shared `hoursSince` helper. | One date calculation defines flooring, invalid-date, and future-date behavior. |
-| RF-02: long function | `buildMaintenanceReport` combined counting, validation, priority assignment, sorting, and formatting (81 lines, complexity 17). | Split into `countRequests`, `buildReportRows`, `sortReportRows`, and `formatMaintenanceReport`. | Each stage has one responsibility and can be reviewed independently. |
-| RF-03: hard-coded policy | Status ranks/labels, priority ranks/labels, and hour thresholds were embedded in report logic. | Moved them to `src/policy.js`. | Policy changes have one source of truth. |
-| RF-04: unclear names and branching | `d`, `n`, and `x` obscured meaning; priority checks were an inline conditional chain. | Use `rows`, `total`, `priority`, `isHighPriority`, and `isMediumPriority`. | The priority rules read as domain language and remain ordered high before medium. |
+| RF-01: duplicated date logic | `src/format.js:1–9` calculated age while `src/week.js:6–13` independently parsed dates and divided by milliseconds per hour. | `isOverdueFor` now uses the shared `hoursSince` helper. | One date calculation defines flooring, invalid-date, and future-date behavior. |
+| RF-02: long function | `src/report.js:28–118` combined counting (`42–63`), row construction (`43–83`), sorting (`86–94`), and formatting (`96–118`); ESLint reported 81 lines and complexity 17. | Split into `countRequests`, `buildReportRows`, `sortReportRows`, and `formatMaintenanceReport`. | Each stage has one responsibility and can be reviewed independently. |
+| RF-03: hard-coded policy | `src/report.js:4–26` held status ranks and labels; `65–79` held priority labels/ranks and thresholds. | Moved them to `src/policy.js`. | Policy changes have one source of truth. |
+| RF-04: unclear names and branching | `src/report.js:33–40` used `d` and `n`; `65–83` used `x` and inline priority branches. | Use `rows`, `total`, `priority`, `isHighPriority`, and `isMediumPriority`. | The priority rules read as domain language and remain ordered high before medium. |
 
 ## Verification
 
