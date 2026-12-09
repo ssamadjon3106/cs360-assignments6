@@ -21,4 +21,4 @@ The starter had no Git repository, so I initialized one, committed the untouched
 
 ## Repository handoff
 
-The local branch contains one baseline commit and one commit for each RF refactor. No Git remote is configured, so a GitHub pull request and genuine GitHub screenshots could not be produced from this checkout. The archive includes local commit evidence; add the repository remote and capture the GitHub evidence when the repository is available.
+The local branch contains one baseline commit and one commit for each RF refactor. The provided repository URL is configured as `origin` and was confirmed empty, with `main` as its default branch. Push and pull request creation are pending GitHub authentication: the local `gh` token is invalid. After logging in with `gh auth login -h github.com`, push `refactor/assignment6`, open a PR targeting `main`, and save genuine GitHub screenshots in `evidence/`.
