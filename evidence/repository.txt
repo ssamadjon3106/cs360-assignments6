@@ -1,0 +1,11 @@
+Branch: refactor/assignment6
+Baseline and RF refactor commits:
+cc4b008 refactor: name priority rules and report data
+a9ab968 refactor: centralize report policy values
+c14f525 refactor: split report processing stages
+bab6597 refactor: share request age calculation
+621a1d4 chore: capture assignment starter baseline
+
+Remote: none configured
+Pull request: not created (no remote)
+GitHub screenshots: unavailable (no remote/repository page)
