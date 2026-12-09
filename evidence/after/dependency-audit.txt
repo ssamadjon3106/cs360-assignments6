@@ -1,0 +1,7 @@
+{"info":0,"low":2,"moderate":0,"high":0,"critical":3,"total":5}
+@eslint-community/eslint-utils: critical; direct=false; fixAvailable=true
+@eslint/config-array: low; direct=false; fixAvailable=true
+cross-spawn: critical; direct=false; fixAvailable=false
+eslint: critical; direct=true; fixAvailable=false
+minimatch: low; direct=false; fixAvailable=true
+npm audit exit=1

@@ -1,0 +1,8 @@
+Pull request: https://github.com/ssamadjon3106/cs360-assignments6/pull/1
+Title: Refactor maintenance report and centralize policy
+Base: main
+Compare: refactor/assignment6
+Status: Open
+Mergeability: No conflicts; GitHub reports automatic merge is available
+Files changed: 15
+Commits: 7 at creation

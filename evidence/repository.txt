@@ -1,0 +1,13 @@
+Branch: refactor/assignment6
+Baseline and RF refactor commits:
+cc4b008 refactor: name priority rules and report data
+a9ab968 refactor: centralize report policy values
+c14f525 refactor: split report processing stages
+bab6597 refactor: share request age calculation
+621a1d4 chore: capture assignment starter baseline
+
+Remote: origin https://github.com/ssamadjon3106/cs360-assignments6.git
+Remote branches: main (starter baseline), refactor/assignment6 (completed assignment)
+Pull request: #1 open against main; https://github.com/ssamadjon3106/cs360-assignments6/pull/1
+Merge status: no conflicts; GitHub reports it can merge automatically
+GitHub screenshots: PR overview and Files changed views captured in the Codex conversation; not stored in this archive
